@@ -1,395 +1,484 @@
-# MidWater.ai: Product & Go-to-Market Plan
+# MidWater.ai: Business Plan & Product Definition
 
-*Prepared 17 Dec 2026. Tags: **[verify]** marks a fact still to confirm; **[assumption]** marks an estimate. Quota figures were checked on 17 Dec 2026; sources are at the end.*
-
----
-
-## Executive summary
-
-- **What we install first:** the **MidWater Haul & Net Record**. It is a passive, receive-only logger and bridge tablet that records the whole haul cycle: shooting, towing, hauling, net drum and pumping. It keeps a lifetime load record for each net, and the owner gets a post-trip report within 24 h of landing. In 2027 we do **not** promise failure prediction.
-- **Why an owner says yes:** the pilot is free, read-only and installed during a port stay. In return they get a record of everything each net (worth €150–400k) goes through. That record helps decide when a net goes to the loft and which net to shoot in a big sea, and it is evidence for warranty or insurance claims. The case rests on what nets, lost fishing days and fuel cost per haul, so it holds whatever the quota does.
-- **Quota context:** the coastal states agreed a 2027 mackerel TAC of **352,938 t**, about double the 2026 advice of 174,357 t. Ireland's 2026 quota was cut hard, and its 2027 share is still being negotiated **[verify]**. More quota means more hauls, more net wear and more fuel burned.
-- **Fuel** shows in the report wherever fuel data is already readable. A clear rule (§2.4) decides whether fuel replaces nets as the lead message.
-- **Live alerts** (load against what's expected, snags, time to threshold) run silently in shadow mode from spring 2027. They go live no earlier than Oct 2027, and only if they average ≤1 false alarm per trip. Lifetime failure prediction waits until 2028 or later, once there are enough labelled failures.
-- **Hardware cost:** the alpha logger is about **€4–7k per boat installed**. A full fit with added sensors is about **€25–55k**. The 2027 plan is passive capture on most boats, adding sensors only where the data is locked.
-- **Next 4 weeks:** use the Christmas tie-up for 10+ interviews and 3–5 wheelhouse surveys. Sign 2 design partners and decide on the wedge by **16 Jan 2027**.
-
-> ### Decisions for Charlie before the next call
-> 1. **Wedge:** accept "Haul & Net Record" as the first product, with no failure-prediction claims in 2027 and the §2.4 fuel flip rule.
-> 2. **Design-partner shortlist:** name 4–5 owners to approach, aiming for 2 signed letters of intent by 16 Jan.
-> 3. **Hardware partner terms:** committed days Feb–Sep 2027, day rate or equity, ownership of IP, and who does marine electrical installs.
-> 4. **Funding route:** self-fund 2 alpha kits (about €10–15k) now, or apply for grants first (LEO Donegal, Enterprise Ireland, BIM/EMFAF). Grants need the company incorporated.
+*Prepared 17 Dec 2026 for Charlie Blain. This document is meant to settle **what MidWater actually is and what it offers**, before any sales thinking.*
+*Tags: **[verify]** = a fact to confirm. **[assumption]** = our estimate.*
 
 ---
 
-## 1. Market context
+## 1. Summary
 
-- **Fleet:** about 23 Irish RSW pelagic vessels, most of them from Killybegs **[verify]**. Scotland has about 20–25, and Norway, Iceland, Faroes and Denmark about 200–300 between them **[assumption]**. The market is small and high-value and runs on word of mouth, so the first 3 Killybegs boats set the reputation.
-- **Quota:** the 2027 TAC was agreed in Oct 2026, but national shares are not settled. In past years the coastal states' combined quotas have exceeded the advice. Expect volatility in both directions.
-- **Hauls are few and large:** perhaps 40–100 per boat per season **[assumption, verify]**. Six boats would give about 300–600 hauls a season. That favours physics-based models with ML corrections over data-hungry ML.
+> ### What version 1 is, in plain English
+> - **On the boat:** a small recorder box wired into the bridge. It only listens to data the boat already produces, and our own load sensors are added where needed. A tablet sits on the bridge.
+> - **The skipper sees:** which net is in use, and how hard it's working on each warp compared with that net's own history. There are one-tap buttons to note a snag, damage or a burst codend.
+> - **The owner gets:** a report after each trip with every haul, plus a "net card" per net: lifetime hauls, hard hauls, snags and repairs.
+> - **The net loft sees:** a net's history before it comes in for repair, and records the repair back into that history.
+
+- **What MidWater is:** software and sensors for pelagic trawlers, built in Killybegs. The recorder turns what the boat already measures into a record that the skipper, owner and net loft can use.
+- **What we're deciding:** which product comes first. Four realistic options are described in §4 and compared in §5:
+  - Haul & Net Record
+  - Fuel per Tonne
+  - RSW Catch Quality
+  - Live Haul Load & Snag Advisory
+- **Recommendation:** both Claude (§7) and Midwater (§8) recommend the **Haul & Net Record** first, developed with **KT Nets and Swan Nets**, separately because they compete. Fuel per Tonne is the second module on the same box. Live warnings come once there's enough history to trust them.
+- **Starting position:**
+  - Charlie builds part-time.
+  - The hardware co-founder is on equity terms, and their firm may supply sensors free; their available time is unknown.
+  - Both lofts are willing to help, and fishermen are willing to try something once it's clear.
+  - Grants come later.
+  - The company is not incorporated, and IP is not agreed.
 
 ---
 
-## 2. The wedge: Haul & Net Record
+## 2. Business overview and starting position
 
-### 2.1 Data platform vs customer value
-| | What it is | Who sees it |
+### 2.1 The opportunity
+- **Who it's for:** owners and skippers of large pelagic trawlers fishing mackerel, herring, blue whiting and horse mackerel. Ireland has about 23 refrigerated-seawater (RSW) pelagic vessels, mostly from Killybegs **[verify]**. Natural next markets are Castletownbere, Peterhead and Shetland, then Norway, Iceland and the Faroes: perhaps 200–300 boats in all **[assumption]**. Few customers, but each one is high-value.
+- **The core problem:** trawlers carry many sensors (winch tension, net sensors, engine, tank temperatures). Most readings appear on a screen and are lost, or stay locked inside one maker's system. Nobody builds a history of each net, each haul or each litre of fuel.
+- **Why it matters financially [assumption, verify with owners and lofts]:**
+  - A pelagic net costs €150–400k.
+  - A damaged net or codend can cost a trip in peak season.
+  - Fuel is 30–50% of running costs, likely €1.5–3M a year on a large RSW boat.
+- **Quota context:** in Oct 2026 the coastal states agreed a 2027 NE Atlantic mackerel TAC of **352,938 t**, about double the 2026 advice of 174,357 t. Ireland's 2026 quota was cut hard, and **Ireland's 2027 share is still to be confirmed [verify]**. No product here depends on the quota level. More quota means more hauls, more net wear and more fuel. Less quota means each tonne must earn more.
+
+### 2.2 What we have
+| Asset | Status | What it means |
 |---|---|---|
-| **Data platform** (internal) | The edge box records *everything* readable: per-warp tension, warp length, winch speed and pressure, net drum and pump status, net and catch sensors, door spread, navigation, engine and fuel, motion, RSW temperatures. It keeps the raw data so it can be re-decoded later. | Internal only. It is the base for later modules and for labelled data. |
-| **Customer value** (sold in 2027) | Bridge view, one-tap event logging, post-trip report, per-net record, and fuel per haul where readable | Skipper and owner/office |
+| **Charlie**: software, AI, local trust | Part-time, but can build a lot | The product should be mostly software and produce results after the fact rather than as a live safety system, with minimal boat installation |
+| **Hardware co-founder** (sensor and automation firm; Navy and F1 work) | Equity terms; **sensors may be free**; time unknown | Our own sensors become a normal option rather than an expensive fallback. **Their time, not sensor cost, is the constraint on boat work.** |
+| **KT Nets and Swan Nets** (Killybegs net lofts) | Willing to help; **they compete with each other** | Our most unusual advantage: they hold repair history, know net limits, and are trusted by skippers. Each must be approached separately, and their data kept apart. |
+| **Killybegs fishermen** | Willing to try once the offer is clear | Access isn't the problem. Being clear about the product is. |
+| **Grant contacts** | Later | Grants need a defined product, a company and agreed IP (§10) |
 
-### 2.2 What "tension" means here
-- **It is measured at the winch.** On a pelagic trawler, warp tension comes from the autotrawl or winch control (Scantrol, Naust, Rapp, etc.). It is taken from load cells or measuring sheaves, winch hydraulic pressure, or electric drive torque, depending on the system. Where it isn't readable, we fit our own load pins in the towing blocks (§5.2).
-- **We show it per warp (port and starboard)** as well as the total. A difference between the two warps is an early sign of a snag, a turn, or a door problem.
-- **Warp tension is not net load.** It includes the drag of the doors, warps and net, plus the weight of the catch. The net's share is *estimated* by subtracting a modelled drag baseline for the doors and warps. Reports label it as an estimate.
-- **The record covers the whole haul cycle**, because a lot of net damage happens outside the tow **[verify in interviews]**: during haul-back over the stern and onto the net drum, and with the codend alongside in a swell while pumping.
-  - Each haul is split into **shoot / tow / haul-back / drum / pumping** phases, using warp length, winch speed, and drum and pump signals where readable.
-  - Loads during pumping and on the drum are often *not* visible in warp tension. There we log net drum hydraulic pressure where readable, rely on one-tap events, and fit a load shackle on the codend lifting gear only on full-fit boats.
-
-### 2.3 Where a net's "limit" comes from
-Pelagic nets rarely carry one rated safe working load (SWL) the way lifting gear does. Each net in the ledger gets a **limit and a label showing where the limit came from**, in this order of preference:
-1. **Net maker or loft specification:** design towing load or main-rope rating, converted with the loft into an equivalent per-warp tension.
-2. **Loft calculation:** breaking loads of the main ropes, riblines, codend and lifting strops, with an agreed safety factor (e.g. 3–5×) **[assumption; loft to set]**.
-3. **Owner or skipper limit:** a working limit from experience (e.g. "we don't go over N tonnes a warp").
-4. **No known limit:** compare against **the net's own history** instead. Show the haul's load percentile against this net's previous hauls, the number of hauls above its 95th percentile, and the highest load it has ever taken. Reports then say "high for this net" instead of "% of SWL".
-
-Every report states where each net's limit came from (maker / loft / skipper / history). We never imply a certified rating we don't have.
-
-### 2.4 Day one, and the flip rule
-- **Installed:** a fanless PC with isolated receive-only interfaces, a 4G router and a rugged bridge tablet, fitted in 1–1.5 days during a port stay. Nothing on the boat's own systems changes.
-- **The skipper sees:**
-  - a one-tap "net in use" selector
-  - live per-warp and total tension, warp length, speed through the water and catch-sensor status on one screen
-  - this haul's load plotted over the normal range of the net's earlier hauls
-  - event buttons (Snag / Net damage / Codend burst or overload / Gear issue / Good haul), plus a voice note
-  - **no alarms in spring 2027**
-- **The owner receives (within 24 h of landing):**
-  - a trip summary, broken down by haul and by phase
-  - per-net ledger: lifetime hauls, load-hours, hauls above the limit or above the net's own 95th percentile, snags and repairs
-  - fuel per haul, per tonne and per nautical mile, where readable
-  - flags such as "Net B: 3 hauls above its normal range this trip; consider a loft check"
-
-**Flip rule.** Decide on 16 Jan 2027, based on ≥8 interviews and ≥3 surveys:
-- **Keep net as the lead** if *any one* of these holds:
-  - ≥50% of boats report ≥2 net or codend damage events per season needing the loft
-  - ≥3 boats report a single loss over €100k (including lost days) in the last 3 seasons
-  - a loft confirms ≥€40k per boat per year in repairs and replacements **[threshold is an assumption]**
-- **Flip to fuel as the lead** only if *all* of these hold:
-  - the median is under 1 damage event per boat per season, and no boat names a loss over €50k in 3 seasons
-  - ≥5 owners rank fuel in their top 2 cost problems
-  - fuel rate is readable on both design-partner boats, or the owner will co-fund flow meters
-- **Otherwise:** lead with nets and put fuel alongside it as a joint headline.
-
-The box and the data platform are the same either way.
-
-### 2.5 What the ledger changes, and what would kill it
-| Decision | Today **[assumption]** | With the ledger |
-|---|---|---|
-| When a net goes to the loft | By eye, after a bad haul, or at a fixed point in the season | Load-hours and high-load counts trigger an inspection before failure, and point the loft at the sections to check |
-| Which net to shoot on a big mark or in bad weather | Skipper's memory | Net with the lowest recent load history or the freshest repair |
-| Rotating nets | Informal | Wear spread evenly, so the asset lasts longer |
-| Warranty or insurance claims | Little evidence | Time-stamped loads, snag positions and events |
-| Resale, relief skippers | No history passes on with the net | A documented record goes with it |
-| Net design | Anecdote | Real load data for the net maker, which is a reason for lofts to partner with us |
-
-- **Confirms it:**
-  - owners or lofts can put a figure on repair spend
-  - the loft agrees to share job cards
-  - at least one real decision changes during the pilot
-  - reports are opened after ≥80% of trips over 8 weeks
-- **Kills it:**
-  - repair spend under about €20k per boat per year
-  - nobody opens the reports after 4–6 weeks
-  - the loft won't share records
-
-If it dies, the same recorder becomes the base for fuel or RSW instead.
+### 2.3 What we don't have yet
+- A defined product (this document).
+- An incorporated company, and a founders' agreement covering equity, IP, data and sensor supply.
+- A known time commitment from the hardware co-founder.
+- Funding.
 
 ---
 
-## 3. Roadmap
+## 3. How any MidWater product works (the shared foundation)
 
-| # | Product | Phase | Notes |
+### 3.1 What goes on the boat
+- **A recorder box:** a rugged, fanless computer about the size of a hardback book, wired into the bridge.
+- **It only listens.** It copies what the boat's equipment already sends to the plotter and screens: winch tension and warp length, net sensors (Scanmar, Marport, Simrad), GPS and speed, engine data, tank temperatures.
+- **It never sends commands** to a winch, engine or anything else. This keeps it safe, avoids voiding manufacturers' warranties, and keeps liability simple.
+- **A bridge tablet or screen.**
+- **Our own sensors where useful:** load pins in the towing blocks (tension), fuel flow meters, tank probes. **If the co-founder's firm supplies these free, they become a normal choice rather than a costly last resort.** Two things are still not free: the co-founder's time to fit them, and approval for any work on fuel lines or towing gear.
+
+### 3.2 Getting the data out of existing equipment
+Working assumptions, to be checked boat by boat **[verify]**:
+
+| Equipment | What we want | How easy | If locked |
 |---|---|---|---|
-| 1 | **Haul & Net Record** | **v1: spring 2027 alpha** | The wedge; no ML required |
-| 2 | **Live load awareness**: load against expected, snag flag, catch build-up time to limit | **v1.1**: shadow mode spring–summer 2027; live from Oct 2027 if ≤1 false alarm per trip | The Storm Harvester analogy, done honestly |
-| 3 | **Fuel per tonne** and steaming-speed advice | **v1.5: Oct 2027** (or the lead, per §2.4) | Data is shown from day one where readable |
-| 4 | **RSW quality record** | v2: 2028 | Only if processors pay differently by grade |
-| 5 | **Net wear and failure prediction** | v2–v3: 2028+ | Gated by the label numbers in §6 |
-| 6 | Catch volume estimate | Part of #2 | Combines existing catch-sensor and tension data; no new hardware |
-| 7 | Fleet benchmarking | 2028+, opt-in, possibly via KFO | Commercially sensitive between owners |
-| — | Door spread / warp advice | Defer | Scantrol's core territory; we only display the data |
-| — | Catch prediction | Skip | Crowded; export haul logs to Catchwise instead |
-| — | Engine health, eLogbook, bycatch, standalone weather routing | Skip | Engine makers or regulated vendors already cover these, or there's little demand |
+| Net sensors (Scanmar, Marport, Simrad) | Door spread, depth, catch sensors | **Usually easy:** already sent to the plotter | Splitter on existing cable |
+| GPS, speed, heading, wind | Position, speed | **Easy:** standard marine data (NMEA) | Our own GPS |
+| Scantrol autotrawl | Tension per warp, warp length, winch speed | **Possible:** often shared with the plotter | **Our own load pins** |
+| Naust Marine autotrawl | Same | **Probably locked** | **Our own load pins** |
+| Rapp / Kongsberg / MARELEC winches | Same | **Varies** | Load pins or pressure sensors |
+| Main engine | Load, rpm, **fuel use** | **Often hard:** big engines frequently don't report fuel accurately | Flow meters (fuel-line work, which may need yard or class approval) |
+| RSW tanks | Temperatures | **Varies** | Our own probes (simple) |
+
+**What "tension" means:** the pull on each warp, measured at the winch or by our load pins. It includes the doors, warps, net and catch. We show port, starboard and total. The **net's own share is estimated**, and screens and reports say so.
+
+**Boat visit first.** The hardware co-founder spends 2–3 hours in the wheelhouse and engine room while the boat is in port. They photograph screens and wiring, check what reaches the plotter, record a short data sample, and mark each signal readable, possibly readable, or locked.
+
+### 3.3 Working with little or no internet at sea
+- **Assume no reliable internet.** Everything on the bridge works offline.
+- Data uploads over 4G or harbour Wi-Fi in port. A 7–10-day trip is roughly 0.3–1.5 GB, under an hour on Killybegs 4G **[assumption]**. A USB drive swap is the fallback.
+- With Starlink, small summaries can also be sent at sea.
+
+### 3.4 Who builds what
+| Hardware co-founder | Charlie (software and AI) |
+|---|---|
+| Boat surveys; list of readable signals | Recorder software: reading and decoding data, storage, offline operation |
+| Box, interfaces, our own sensors (possibly free), installation | Bridge screen, owner reports, loft view |
+| Electrical safety, listen-only wiring | Cloud storage and dashboards (extend the existing Next.js site and Firebase backend) |
+| Equipment specification and cost (including the €10–15k alpha budget) | Models: learning "normal", spotting unusual loads, later prediction |
+
+### 3.5 Why prediction has to come later
+- To warn before a net fails, a model must learn from many past failures. Nobody has recorded that data yet. A Japanese study also found no simple "danger threshold" in trawl tension.
+- **So prediction has to be grown, not bought.** History comes from:
+  - **skipper one-tap notes**
+  - **loft repair records** (KT Nets, Swan Nets)
+  - **existing records**: plotter archives (Olex and TimeZero often keep years), Scantrol Trawl Performance Recorder logs, skippers' notebooks, repair invoices, insurance claims
+- **Rough rule:** credible damage prediction needs **about 50–100 recorded damage events across 8–10 boats**, likely 2–3 seasons away. Sooner tests: snag detection needs about 30–50 recorded snags, and "is this load normal for this net?" can be checked on every haul.
 
 ---
 
-## 4. Timeline and capacity
+## 4. The product options in detail
 
-**Resourcing:**
-- Charlie: full-time **[confirm]**, the only software developer.
-- Hardware partner: part-time.
+### 4.1 Haul & Net Record (the "Net Black Box" and lifecycle ledger)
 
-**Season calendar [verify with skippers]:**
-- Christmas tie-up: about 20 Dec – early Jan
-- Mackerel: Jan – Feb/Mar
-- Blue whiting: Mar – Apr
-- Refit: May – Aug
-- Mackerel, horse mackerel and herring: Sep/Oct – Dec
+**In one sentence:** every net gets a life history of every haul, how hard it was loaded, every snag and every repair. The skipper, the owner and the net's loft see the same record.
 
-| Phase | Dates | Charlie | Hardware partner | Deliverables | Exit criteria |
-|---|---|---|---|---|---|
-| **0. Discovery & access** | 18 Dec 2026 – 31 Jan 2027 | ~5 wks: interviews; a bench prototype that replays the data captured in surveys | **3–4 days** (3–5 surveys) | Interview notes, a data-access sheet per boat, design-partner offer, grant application | 2 signed partners; wedge decision 16 Jan; alpha kits ordered by 20 Jan |
-| **1. Alpha recorder** | Feb – Apr 2027 (install during a Feb/Mar port stay) | ~10 wks: data decoders (3), storage and sync (2), haul phase detection and report (3), bridge app (2) | **4–5 days** (2 installs + support) | Recording on 2 boats; 24 h reports; one-tap logging; models running silently in shadow mode | ≥95% of hauls captured; reports opened; first labelled events |
-| **2. Build + refit installs** | May – Sep 2027 | ~20 wks: bridge app v1, net ledger web app, expected-load model, fuel module, remote software updates, backtests | **15–20 days** (3–4 alpha installs, sensor fits on 1–3 locked boats) | 5–6 boats; fully offline bridge app; models checked against spring data | A whole trip works offline; backtests meet targets |
-| **3. Pilot season** | Oct 2027 – Mar 2028 | Support and iteration. **Hire or contract a part-time data/embedded engineer by Sep 2027.** | **5–10 days** | Alerts silent for 2–4 weeks, then live; fuel module; weekly reviews | ≤1 false alarm per trip; ≥1 documented early warning that proved right; ≥3 boats commit to pay |
-| **4. Convert & expand** | Apr 2028 → | Pricing, case studies, Castletownbere, then Peterhead/Shetland via lofts and OEMs | — | Paid contracts from the 2028 refit | 10–15 vessels |
+**The problem it fixes:** today a net's history lives in the skipper's head and the loft's job book **[assumption, verify]**. Nobody can easily answer basic questions:
+- How many hard hauls has Net B done since its last repair?
+- Which net should go out on a big mark in a rising sea?
+- Was that tear caused by overload, or by wear?
 
-**Realism check:** Phases 0–1 are tight, because the installs need a port stay that lines up with kit lead times. If spring slips, record from the next available trip or the Aug/Sep trips before the main season.
+**What goes on the boat:** the recorder and a bridge tablet. Tension is read from the winch system where it is shared. Otherwise we fit **our own load pins in the towing blocks**, which is a normal option if the co-founder's firm supplies them free. That makes this product much less dependent on Scantrol or Naust. Fitting still takes install time, and pins must be correctly rated for the towing gear **[verify]**.
 
-**If the hardware partner has few days:**
-- **Under 10 days in 2027:** passive capture only, at most 3 boats, and only boats where tension is already readable. Drop fuel meters and RSW probes.
-- **Under 5 days:** surveys plus 2 installs, with a qualified local marine electrician wiring to the partner's spec.
-- **Never cut:** electrical isolation and receive-only wiring.
+**How a net is identified over its life:**
+- **The loft assigns the net ID** when it supplies a net, or when an existing net first comes in for repair. A durable tag (a labelled plate or RFID tag on the headline) is fixed to the net **[assumption: lofts to advise on tagging]**.
+- **A net is recorded as sections:** wings, belly, extension, codend. Codends are often swapped between nets and panels get replaced, so each section keeps its own history, and the net card adds them up. The skipper selects net *and* codend at shooting.
+- **Rebuilds:** the loft decides whether a major rebuild is a big repair on the same net, or a new net ID linked to its "parent".
+- **Sales:** the owner owns the history and chooses whether to pass it on to the buyer.
+
+**What people see:**
+- **Skipper (bridge tablet), simple by design:**
+  - *"Net in use: Net B (Swan Nets 1,600 m pelagic) + Codend 2. Haul 47 on this net."* The net is selected with one tap at shooting.
+  - Large bars: *Port 18.2 t | Stbd 17.9 t*, plus warp length and towing speed.
+  - A line showing this haul's load over a shaded band for **this net's normal range**.
+  - Buttons: **Snag · Net damage · Codend burst/overloaded · Gear issue · Good haul**, plus a voice note.
+  - **No alarms in version 1.**
+- **Owner (trip report, within a day of landing):**
+  - *"Trip 14: 5 hauls, 1,840 t."*
+  - A haul table with peak load per warp, time in each phase (shooting, towing, hauling back, net drum, pumping) and events.
+  - A **net card** per net, e.g. *"Net B: 47 hauls lifetime, 12 since last repair, 3 hauls above its normal range this trip, 1 snag (12 Feb 03:14, position…). Suggest a loft check before next trip."*
+- **Net loft (each loft's own separate view):**
+  - The nets that owners have chosen to share with that loft, each with a status: *OK / Check soon / Check before next trip*.
+  - A net's history before it arrives: hard hauls, snags, and which haul phase they happened in.
+  - A short repair form or job-card photo, which feeds back into the net's record.
+
+**The net's working limit:** most pelagic nets don't carry one official rating. Each net gets a limit from the best source available:
+1. the loft's or maker's design figures
+2. a loft calculation from rope and mesh strengths with a safety margin
+3. the skipper's own working limit
+4. **the net's own history** ("high for this net")
+
+Reports always show which source was used.
+
+**Two competing lofts:** KT Nets and Swan Nets compete.
+- Each loft only sees nets the owner has shared with it.
+- No loft can see the other's data, customers or repair records.
+- If a net moves from one loft to the other, the owner decides whether its history goes too.
+
+**Why it matters financially:**
+- It extends the life of a €150–400k asset and catches damage early.
+- It helps avoid lost fishing days.
+- It gives evidence for warranty and insurance claims, and a documented history if the net is resold.
+- **Unknown:** what owners actually spend on nets each year. The lofts can tell us.
+
+**How hard is it to build part-time:** **medium.** It is mostly software, and version 1 reports after the haul. The hard part is reliable tension on each boat, which free load pins make easier.
+
+**What blocks it:**
+- Unproven demand.
+- Skippers must select the net and codend consistently.
+- Co-founder install time.
+- Agreeing net tagging with the lofts.
+
+**Competitors:**
+- Scantrol records hauls and detects snags.
+- Plotters log history.
+- **Nobody keeps a lifetime record per net that works across all equipment makers and includes loft repairs.**
 
 ---
 
-## 5. Architecture and data access
+### 4.2 Fuel per Tonne and tow efficiency
 
-### 5.1 Data flow
-```
-Bridge/engine sources ──(receive-only, isolated)──► Edge box ──► Bridge tablet (local web app, offline)
-  NMEA0183 / N2K / UDP / Modbus-read / J1939             │
-                                                         ├─ raw log (append-only) + hourly Parquet
-                                                         ├─ SQLite hot window, haul-phase segmentation, models
-                                                         └─ store-and-forward sync ──► GCS ──► BigQuery / FastAPI ML
-                                                              (Starlink summaries | port 4G/Wi-Fi | USB SSD)
-Owner/office web: Next.js (reuse frontend/) + Firebase Auth/Firestore (extend backend/firebase.js pattern)
-```
-- **Edge:**
-  - Debian with containers; balena or Mender for remote updates with rollback
-  - Signal K and canboat (open-source marine data tools) to decode NMEA 0183/2000
-  - custom decoders for vendor-specific formats, Modbus (read-only) and J1939
-  - raw data captured before decoding, so it can be re-decoded later
-- **Cloud:**
-  - GCS and BigQuery for the recorded data
-  - a FastAPI service for ML and reports
-  - Firestore for vessels, nets, limits, repairs and labels
-  - Next.js dashboard reusing `frontend/`
-- **ML tools:** polars, scikit-learn, LightGBM, MLflow.
+**In one sentence:** shows how much fuel each haul, trip and tonne costs, and where fuel is wasted.
 
-### 5.2 Vendor access matrix
-**Principle:** if a feed already goes to the plotter (Olex, TimeZero, Sodena, MaxSea) or a repeater screen, we can receive it too. We tap it from existing wiring, a spare output, or a mirrored switch port, and never sit inside a control loop.
+**The problem it fixes:** owners know the fuel bill but not where the fuel goes. Skippers rarely see what an extra knot of steaming costs.
 
-**Ratings:**
-- **G** = readable passively
-- **A** = possible, but needs vendor documentation or owner/vendor approval
-- **R** = assume locked and use the fallback
+**What goes on the boat:** the same recorder, plus fuel data from the engine system if it's accurate, or from **flow meters on the fuel lines**.
+- **Free meters from the co-founder's firm remove the equipment cost.**
+- They don't remove the yard work, possible class approval or co-founder time needed to fit them.
+- Boats that already have meters, or whose engines report fuel accurately, need none of this.
 
-All rows are **[verify per vessel and firmware]**.
+**What people see:**
+- **Skipper:**
+  - *"Now: 1,950 L/h at 12.6 kn."*
+  - A chart of fuel against speed for this boat.
+  - An illustrative example: *"Steaming home at 12.5 instead of 14.5 kn: about 4 h longer, about 6,000 L saved."*
+- **Owner:**
+  - *"Trip 14: 38,400 L; 21 L per tonne; steaming 62%, towing 30%, pumping/other 8%."*
+  - Trend against past trips and last season.
 
-| Vendor / system | Signals | Likely output paths | Passive? | Fallback if locked (rough cost installed) |
+**Why it matters financially:** it's the clearest money story. 3–5% of a €1.5–3M fuel bill is €45–150k a year **[assumption]**.
+
+**How hard is it to build part-time:** the software is **easy to medium**. Accurate fuel data is the hard part.
+
+**What blocks it:**
+- Fuel data quality.
+- Yard and class approval for meters.
+- Savings depend on skippers changing speed.
+
+**Competitors:** a crowded general field of engine makers and fuel-monitoring suppliers **[verify]**. Hard to defend alone, strong as a second module. **Very good grant fit** (energy efficiency).
+
+---
+
+### 4.3 RSW tank catch quality monitoring
+
+**In one sentence:** tracks each tank's temperature from loading to landing, and gives a quality record at the factory.
+
+**The problem it fixes:** price depends on quality, which drops if fish aren't chilled fast enough. There is no simple proof of how the catch was kept.
+
+**What goes on the boat:** tank probes or readings from the RSW controller, plus the recorder. **Free probes make this very cheap to add.**
+
+**What people see:**
+- **Skipper/engineer:** a tile per tank, e.g. *"Tank 3: −0.8 °C, 31 h since loading, OK"*, with an amber warning if cooling is slow.
+- **Owner/factory:** a one-page landing record per tank: time loaded, temperature curve, hours to landing.
+
+**Why it matters financially:** only if **factories pay more, or reject less, for documented quality**. Unknown **[verify with Killybegs processors]**.
+
+**How hard is it to build part-time:** **easy.**
+
+**What blocks it:**
+- Unproven price premium.
+- RSW systems already show temperatures.
+- The benefit may go to the factory rather than the boat.
+
+**Competitors:** RSW makers' own displays. Easy to copy.
+
+---
+
+### 4.4 Live Haul Load & Snag Advisory (and why failure prediction comes later)
+
+**In one sentence:** during the haul, it warns when load is unusual for this net in these conditions, when a snag looks likely, or when catch is building toward the net's limit.
+
+**What goes on the boat:** the same as the Net Record. It's the live version of the same data, and free load pins help in the same way.
+
+**What people see (skipper):** the 4.1 screen plus a calm message line, for example:
+- *"Load 18% above normal for this speed and depth."*
+- *"Port/starboard imbalance: possible snag."*
+- *"At current rate, about 12 min (±4) to this net's working limit."*
+
+At most a handful of warnings per trip.
+
+**Why it matters financially:** it's the step closest to preventing a costly failure. One avoided burst codend could pay for years of service.
+
+**How hard is it to build part-time:** **hard.**
+- It needs months of recorded hauls to learn "normal".
+- Warnings must almost never be wrong, because a skipper will ignore a system after a few false alarms.
+- It should run silently in the background for a season first ("shadow mode").
+
+**Why full failure prediction comes later:** see §3.5. "Unusual load" and "approaching the limit" can be tested in months. "This net will fail" needs dozens of recorded failures.
+
+**Competitors:** Scantrol has a snag detector and a Skipper Assistant, and Trawl Motion is moving toward predictive control. Ours only stands out if it's built on each net's lifetime history, **which needs the Net Record first.**
+
+---
+
+### 4.5 Excluded for now
+- **Catch prediction:** Catchwise (300+ skippers, a dedicated pelagic product), GreenFish and Ocean Advisor already do this. It's crowded and we'd bring nothing new. We can export haul logs to them if useful.
+- **Engine health:** engine makers (Wärtsilä, MAN, Caterpillar) own this, and owners trust them on their own engines.
+- **E-logbooks:** already mandatory and served by approved suppliers. Little benefit and heavy compliance.
+- **Also deferred:** door and warp advice (Scantrol's core area), bycatch tools, fleet benchmarking (sensitive between owners).
+
+---
+
+## 5. Side-by-side comparison
+
+| | **Haul & Net Record** | **Fuel per Tonne** | **RSW Quality** | **Live Load & Snag Advisory** |
 |---|---|---|---|---|
-| **Scantrol iSYM / SYM 7** | Per-warp tension, warp length, winch speed, autotrawl state, snag events; Trawl Performance Recorder (TPR) history | Serial or Ethernet feed to plotters; TPR files on the bridge PC **[assumption]**; formal Scantrol interface | **A**: listen to existing outputs only; never open the cabinet or write to its network | Load pins in towing blocks, 2× ≈ €6–16k; pressure transducers on existing gauge test points, 4× ≈ €1.5–3k including I/O |
-| **Naust Marine ATW** (electric) | Tension, length, speed, drive load | Closed; possibly a feed to the plotter **[verify]** | **R/A** | Load pins or shackles on the blocks. Don't tap the drives. |
-| **Rapp Marine (MacGregor) / Kongsberg winch controls** | Tension, length, speed, hydraulic pressure; net drum pressure | Feeds to plotters; Modbus on some installs **[verify]** | **A**: read-only Modbus only with written approval | Pressure transducers or load pins |
-| **MARELEC / AS SCAN** | Tension, length, overload alarms | Own displays; serial on some models **[verify]** | **A** | As above |
-| **Scanmar** (ScanBas / SS4) | Door spread, depth, trawl eye, catch sensors, net shape, water temperature | Vendor-specific NMEA over serial or UDP to plotters **[verify]** | **G** | NMEA splitter, mirrored port (€150–400) |
-| **Marport** (Scala) | Same set, incl. catch | NMEA/UDP to plotters **[verify]** | **G** | As above |
-| **Simrad / Kongsberg** (PX, PI, TV80) | Spread, depth, catch, height | Vendor-specific NMEA, UDP **[verify]** | **G** | As above |
-| **Navigation** | Position, heading, speed over ground and through water, wind, depth | NMEA 0183/2000 | **G** | Our own GPS and motion sensor (€1–3k) |
-| **Fish pump / net drum controls** | Pump running, drum pressure (to detect the phase) | PLC or panel; sometimes Modbus **[verify]** | **A** | Pressure transducer on the drum circuit; current clamp on the pump motor feed (€0.3–1k) |
-| **Main engine alarm/monitoring system** (Wärtsilä, MaK, Bergen, MAN, Cat) | Load %, rpm, **fuel rate**, temperatures | Modbus TCP/RTU gateway; J1939 on auxiliaries; existing fuel monitoring systems | **A**: read-only, with chief engineer sign-off. Medium-speed engines often **don't output a usable fuel rate.** | Coriolis meters on supply and return, ≈ €8–20k per engine. **This modifies the fuel lines, so it needs yard and class sign-off.** An estimate from load and the engine's consumption curve (±5–10%) is good for trends only. |
-| **RSW plant** | Tank temperatures | Own controller; sometimes Modbus | **A** | Our own probes, 6–10 tanks ≈ €1.5–4k |
-
-**Wheelhouse survey** (hardware partner, about 2–3 h in port, chief engineer present):
-1. Photograph every screen, rear panel and network switch. Note make, model and firmware.
-2. Read the plotter's input configuration pages, which list every feed coming in and its port.
-3. With permission, record 30–60 min of data traffic: listen-only on a spare RS-422 output, and Wireshark on a spare or mirrored switch port. Winches won't be loaded in port, but the message formats will be visible.
-4. Engine room: make and model of the monitoring system, Modbus gateway, flow meters, RSW and pump controllers.
-5. Rate every signal G/A/R. Note load-pin mounting points, power, cable runs, and whether there is Starlink or VSAT.
-6. Ask about **historic logs** (Olex/TimeZero archives, TPR, receiver logs) and photograph skippers' notebooks with their permission.
-7. The owner signs a **request letter to each vendor for interface documentation**.
-
-### 5.3 Connectivity
-- **Assume no Starlink by default.** The bridge works **fully offline**. Data syncs in port over 4G or harbour Wi-Fi, which happens automatically when in range, with a **USB SSD swap** as the fallback.
-- **Data volumes [assumption]:**
-  - raw: about 50–200 MB per day
-  - decoded at 1 Hz (one reading per second) for about 200 signals: about 20–50 MB per day compressed
-  - a 7–10-day trip: about 0.3–1.5 GB raw, which uploads in under an hour over Killybegs 4G
-- **Sent live, only with Starlink (capped at about 100 MB/month):**
-  - status check-in (about 1 KB every 10 min)
-  - haul summaries (a few KB each)
-  - event flags
-- **Sent after landing:** raw and full-rate data.
-- **Software updates** download in port only.
-
-### 5.4 Hardware bill of materials per boat [assumption]
-| Item | Alpha | Full fit (extra) |
-|---|---|---|
-| Fanless industrial PC, 1 TB SSD, 12/24 V | €0.8–1.5k | |
-| Isolated NMEA 0183 ×2–4, NMEA 2000 gateway, CAN/J1939 adapter | €0.5–1k | |
-| Industrial switch (mirrored port), 4G router and SIM | €0.4–0.8k | |
-| Isolated DC power, UPS, enclosure, cabling | €0.4–0.8k | |
-| Rugged bridge tablet or panel PC | €0.4–1.2k | |
-| Install, 1–1.5 days (day rate assumed €800–1,000) | €1–1.5k | |
-| **Alpha subtotal** | **≈ €4–7k** | |
-| Load pins/shackles on towing blocks ×2 | | €6–16k |
-| Pressure transducers (winch and drum) + I/O | | €1.5–3k |
-| Coriolis fuel meters (main engine) | | €8–20k |
-| RSW probes, motion sensor, pump current clamp | | €2.8–8k |
-| Extra install and engineering (3–6 days) | | €4–8k |
-| **Full fit** | | **≈ €25–55k** |
-
-A sensor is added only when its signal is rated R and the module that needs it has been sold. Fuel meters need owner co-funding or a grant.
+| **Customer value** | **Medium–High.** Protects a €150–400k asset; size unproven | **High.** Clearest € saving | **Low–Medium.** Depends on factory premiums | **High** if reliable; harmful if it cries wolf |
+| **Data / technical friction** | **Medium**, falling to **Low–Medium** with free load pins | **Medium–High.** Free meters help cost, but not yard/class work | **Low** | **High.** Needs history and very few false alarms |
+| **Effect of free sensors** | **Big.** Load pins become normal; less reliance on Scantrol/Naust | **Partial.** Equipment cost removed; fitting and approval remain | **Big relative to its small cost** | Same as Net Record |
+| **Build speed (part-time)** | **Medium.** Loft-side testing needs no boat | **Medium.** Fast software, slow data | **Fast** | **Slow** |
+| **Grant fit** | **Good.** Innovation, data, sustainability | **Very good.** Energy efficiency | **Good.** Seafood quality | **Good.** Innovation, safety |
+| **Defensibility vs Scantrol, Naust, Trawl Motion, Catchwise** | **High.** Lifetime per-net record across makers, with loft data | **Low–Medium** | **Low** | **Medium.** Strong only on top of the Net Record |
+| **Builds data for later products** | **Most** | Partly | Little | Uses the Net Record's data |
 
 ---
 
-## 6. Cold start, labels and ML
-
-**Label sources:**
-1. **Skipper one-tap**, tagged automatically with the haul phase. At most one automatic prompt per haul ("Snag? Yes / No / Not sure"), and it must take under 3 seconds.
-2. **Haul outcomes:** catch per haul from the eLogbook export the owner shares.
-3. **Net loft job cards:** date, net ID, sections, meshes, labour hours. Entered through a form or a phone photo. These are the ground truth for net wear.
-4. **Insurance claims and invoices:** sparse, but high value.
-5. **Historic data:** Olex/TimeZero archives, which may hold years of tracks and trawl sensor data, plus TPR logs, receiver logs, skipper notebooks, eLogbook history and loft invoices. One past season of tension data from one boat would greatly shorten the cold start.
-
-**What can be validated when:**
-| Target | Labels needed | When |
-|---|---|---|
-| Haul phase segmentation (shoot / tow / haul-back / drum / pump) | Skipper corrections, about 50 hauls | Spring 2027 |
-| **Expected-load model** (physics baseline + per-net LightGBM correction) | None: every haul checks itself against measured tension | Spring–summer 2027 |
-| **Time-to-limit forecast** (Kalman/Bayesian trend on catch build-up) | None: each forecast is checked against the tension later reached | Backtest summer 2027; live Oct 2027 |
-| **Snag detection** | About **30–50 labelled snags** | Late 2027, depending on how often snags happen |
-| **Net fatigue ledger** (load-cycle counting + accumulated damage) | **≥20–30 loft inspection records** | 2028 |
-| **Failure prediction claims** | **≥50–100 labelled damage events of the relevant type**, with lead time, across **≥8–10 boats** | 2028–2030 at the earliest; may never be reached for catastrophic failures |
-
-**Validation rules:**
-- Hold out data by time period and by vessel (train on the other boats, test on the one left out).
-- Backtest by replaying raw logs.
-- **≤1 false alarm per trip** in silent shadow mode before anything goes live.
-- Weekly review with skippers.
-- In public, claim **records and load awareness**, not failure prediction, until the last row of the table is met.
+## 6. How the products fit together
+This is **one recorder with features added over time**, not four separate offers:
+1. **Haul & Net Record:** the base, which collects history.
+2. **Fuel per Tonne:** a module on the same box once fuel data is available.
+3. **Live Load & Snag Advisory:** the Net Record running live once history supports it.
+4. **RSW Quality:** an optional add-on if processors value it.
+5. **Net failure prediction:** the long-term goal.
 
 ---
 
-## 7. Positioning
+## 7. Claude's opinion: what to attack first
 
-**Pitch:** *"The independent haul and net record for your boat. It works with whatever winch and sensors you have, the data stays yours, and it turns every haul into net life, haul safety and fuel per tonne."*
+**Recommendation: build the Haul & Net Record first, developed with KT Nets and Swan Nets (separately), and test the idea with the lofts' records before putting a box on a boat.**
 
-| Player | Stance | Notes |
-|---|---|---|
-| **Scantrol** | Complement; seek a data partnership | The biggest risk: TPR and Skipper Assistant already record data, so recording alone is not a moat. Our edge is a lifetime record per net that follows it to the loft, data combined across vendors (engine, fuel, RSW, loft), and the owner controlling the data. |
-| **Naust Marine** | Read passively, or use our own sensors | Closed system |
-| **Trawl Motion** | Watch | Nearest in direction, but moving towards control; we stay advisory and multi-vendor |
-| **MARELEC, AS SCAN** | Data sources | Limited overlap in pelagic |
-| **Scanmar, Marport, Simrad, Rapp/MacGregor** | Partners | We make their data useful after it has been shown on screen |
-| **Olex / TimeZero** | Data source, possible partner | They log data but don't track nets or produce owner reports |
-| **Catchwise, GreenFish, Ocean Advisor** | Integrate | CSV export of haul logs |
-| **Net lofts** (Swan Net Gundry and others **[verify]**) | **Primary channel and label partner** | They get load data and net limits; we get ground truth and credibility |
+**Why:**
+1. **It's the only option where we hold something competitors don't.** Scantrol, Naust and Trawl Motion own the winch, and Catchwise owns forecasting. Nobody owns **the net's life story across boats, makers and the loft**.
+2. **It suits a part-time builder.** It's mostly software and reports after the haul. A bug means a late report, not a lost net.
+3. **Free sensors make it more practical.** Our own load pins mean we don't depend on Scantrol or Naust sharing data.
+4. **Everything later depends on it.** Live warnings and prediction both need per-net history.
+5. **It gives a clear answer to "what is it?"** A real screen and a real report, not an AI promise.
 
----
+**What version 1 looks like:**
+- **Step 1, loft-side test (a definition and research tool, not the product):** with each loft separately, put their past job cards into a simple net register, and find any past seasons' load data on boats (plotter archives, Scantrol logs).
+  - **What we'd learn:**
+    - how nets are identified and tracked today
+    - how often nets are repaired and what that costs
+    - which haul phases cause damage
+    - whether damaged nets showed a visible load history beforehand
+    - what lofts want to see before a repair
+  - **A useful result:**
+    - each loft can supply 2–3 seasons of records for at least 5 boats' nets
+    - repair spend or frequency is meaningful (roughly ≥€20k per boat per year, or ≥2 significant repairs per season)
+    - at least a few past damage events line up with recorded high loads or snags
+    - the lofts say they'd use a net's history before repairing it
+  - **Not useful:** records too sparse or impossible to tie to specific nets, no historic load data anywhere, or the lofts don't care.
+- **Step 2, one-boat recorder:**
+  - A keen skipper, with tension read from the winch or our own load pins.
+  - Bridge tablet with net and codend selector and event buttons only; **no alarms**.
+  - The owner gets trip reports and net cards, and that boat's loft sees the history.
+- **Step 3:** 2–4 more boats. Fuel figures where data is already readable. Live warnings learning silently in the background.
 
-## 8. Commercial model
+**Version 1 is NOT:** failure prediction, live alarms, a fuel optimiser, or anything that controls the winch.
 
-- **Design-partner offer (2 boats, 2027):**
-  - **They get:** free alpha hardware and install, free software until 31 Mar 2028, input on the roadmap, and founding pricing (e.g. 50% off list for 2 years, price locked).
-  - **They give:**
-    - a data agreement: the owner owns the data, and MidWater is licensed to use it pseudonymised for models and the product, with no sharing between boats without consent and full export on request
-    - port access for the install and about 4 check visits
-    - skipper one-tap logging
-    - a monthly 30-minute review
-    - loft records
-    - anonymised case-study rights
-  - **Conversion clause:** the success criteria are agreed up front (§2.5 and the §4 exit criteria). If they are met, the boat moves to a paid annual contract from the 2028 refit.
-- **Boats 3–6 (from summer 2027):** hardware at cost (about €5k). We help owners apply for BIM/EMFAF equipment co-funding **[verify current rates]**. Software is discounted.
-- **Price hypothesis:**
-  - €750–1,500 per vessel per month (€9–18k a year)
-  - hardware at cost plus a margin
-  - sensor packages and the fuel module priced separately
-  - one avoided net damage event, or a 1–2% fuel saving, covers several years
-- **Who pays and when:** the owner pays and the skipper decides whether it gets used. Spending is decided at season end and during refit planning (about Mar–Jun), and installs happen May–Sep. So conversion talks run Mar–Apr 2028, with billing from the refit. A design partner may convert in Sep 2027 on the strength of the alpha.
+**On fuel (updated):**
+- Free flow meters remove the equipment cost, but not the yard work and approval. Free load pins help the Net Record more.
+- **So fuel stays the second module, not a co-lead.**
+- One small exception: where a boat *already* reports fuel accurately (existing meters or a reliable engine figure), the same report can show litres per haul at almost no extra effort. That's a line in the Net Record report, not a separate product.
+- Fuel should become the lead only if owners clearly say fuel matters more than nets.
 
----
-
-## 9. Liability, insurance and class
-
-- **Advisory only, enforced in hardware:**
-  - receive-only wiring
-  - mirrored ports or a separate network interface with no route into the vessel's control networks
-  - no Modbus writes
-  - no outputs to any winch, engine or alarm system
-- **Terms:**
-  - decision support only; the skipper keeps command
-  - no warranty that events will be detected
-  - liability capped at 12 months' fees
-  - an on-screen disclaimer
-  - the owner controls the data, including alert logs that could be requested in a dispute
-- **Class and insurer:**
-  - A passive, non-essential monitoring system generally needs no class approval **[verify per class society]**.
-  - Fuel-line, hydraulic or switchboard work is a modification and needs yard work and possibly a surveyor's sign-off.
-  - The owner tells their hull & machinery insurer in writing via their broker before installation.
-  - IACS UR E26/E27 (class cyber-security rules) may not apply to fishing vessels **[verify]**; follow them in spirit anyway.
-- **Vendor warranties:** never open vendor cabinets; use only existing outputs; get written OK before any Ethernet or Modbus tap.
-- **MidWater's own cover:** professional indemnity and product liability insurance before the first install. Marine electrical work is done only by qualified installers.
+**What would change my mind:**
+- The loft test shows net histories wouldn't change decisions.
+- Net spend is small (under roughly €20k per boat per year).
+- Skippers won't select the net in use.
 
 ---
 
-## 10. Risks (ranked)
+## 8. Midwater's opinion (manager)
 
-1. **Locked data.** *Mitigation:* survey and rate first, choose design partners whose data is readable, fit our own sensors where needed.
-2. **Little demand for the ledger.** *Mitigation:* the §2.5 kill criteria and the §2.4 fuel flip.
-3. **Capacity.** Charlie is alone and the hardware partner has limited days. *Mitigation:* the §4 cut lines, a hire by Sep 2027, grants.
-4. **Scantrol or plotter vendors ship logging that's "good enough".** *Mitigation:* loft partnership, per-net records across vendors, move fast in Killybegs.
-5. **Too few failures to train on.** *Mitigation:* the promise stays records and load awareness.
-6. **Liability** for a missed or ignored alert. *Mitigation:* §9.
-7. **Small market and quota swings.** *Mitigation:* the case rests on cost per haul; expansion through lofts and OEMs.
+**I agree with Claude that the Haul & Net Record should come first. I'd push on three things.**
+
+1. **Use KT Nets and Swan Nets from day one, but treat the loft register as a way to define and test the product, not as the product.**
+   - A register of loft job cards is useful, but on its own it's mostly a digital job book. What fishermen would try is the record built from the boat's own haul data.
+   - The most valuable early step with the lofts costs almost nothing. Take their past repair records, and past seasons' data where it exists, and check whether nets that were repaired or torn had a visible load history beforehand. That tells us early whether a per-net load history means anything, before any box goes on a boat.
+   - I'd also approach both lofts separately, because they compete and may not want to share a system. The product must keep each loft's data separate.
+2. **The hardware co-founder changes what "first" can include.**
+   - If sensors can be free, measuring tension with our own load pins stops being an expensive fallback and becomes a normal option. That makes the Net Record less dependent on whether Scantrol or Naust share data.
+   - Free flow meters would lower the cost of Fuel per Tonne, but not the yard work or class approval needed to fit them. So free sensors strengthen the case for the Net Record more than for fuel.
+   - The co-founder's available time matters more than sensor cost, which is another reason to start with software and the lofts.
+3. **Show one product, not four.**
+   - When Charlie talks to fishermen, he should show a single, concrete version 1: a bridge tablet showing which net is in use and how hard it's working compared with its own history, plus a per-net report after landing that the loft also sees.
+   - Fuel, live warnings and RSW are later features of the same box, not separate offers. Being clear about that is what answers "what are we selling?"
+
+**Where I land:** start with the Haul & Net Record, co-designed with KT Nets and Swan Nets. Use their repair history to test the idea early. Put a recorder on one boat once the product is clear. Keep fuel as the second module, not a co-lead, unless owners clearly say fuel matters more than nets.
 
 ---
 
-## 11. Prioritised open questions
+## 8a. Where Claude and Midwater agree / differ
 
-### For Charlie (top 5)
-| # | Question | Why it matters | Decision it changes |
+| Topic | Agree / differ |
+|---|---|
+| Haul & Net Record first | **Agree** |
+| Loft register is a test and definition tool, not the product | **Agree.** §7 now frames it that way. |
+| Approach KT Nets and Swan Nets separately; keep data apart | **Agree** |
+| Free sensors help the Net Record more than fuel | **Agree.** Claude's earlier "fuel alongside if meters are free" view has been dropped. |
+| Fuel as second module, not co-lead | **Agree.** Small nuance from Claude: show litres per haul in the report where a boat *already* has good fuel data, as a report line rather than a separate offer. That fits Midwater's "one product" point. |
+| Show one product to fishermen | **Agree** |
+| Testing with historic load data | **Small caution from Claude:** past load data may exist only on a few boats (plotter archives, Scantrol logs), so the historic test may be thin. If it is, the loft records still tell us repair frequency, cost and which phases cause damage. The load-history test then moves to the first boat. |
+
+---
+
+## 9. Realistic part-time build path
+
+These are stages, not deadlines. Pace depends on Charlie's hours and the co-founder's availability.
+
+**When boats are in port** **[verify with skippers]**:
+
+| Period | Boats |
+|---|---|
+| ~20 Dec – early Jan | Christmas tie-up |
+| Jan – Feb/Mar | Mackerel |
+| Mar – Apr | Blue whiting |
+| May – Aug | Refit (best for installs) |
+| Sep/Oct – Dec | Main season |
+
+| Stage | What happens | Effort [assumption] | Needs |
 |---|---|---|---|
-| 1 | Hardware partner: committed days Feb–Sep 2027, terms (day rate or equity, IP), and who does marine electrical work? | It is the binding constraint on installs | How many boats; passive-only or full fit |
-| 2 | Full-time through Oct 2027? Can you fund about €10–15k for alpha kits plus a hire in Sep 2027? | Sets scope and how urgent grants are | Phase 2–3 scale; grants first or build first |
-| 3 | Which 2 owners will sign a letter of intent by 16 Jan, and is tension readable on their boats? | No partner boats means no data | Partner choice; install date |
-| 4 | Will a Killybegs net loft share repair records, help set net limits and co-sell? | It supplies the ground truth, the limits (§2.3) and the sales channel | Whether the ledger works; channel strategy |
-| 5 | Is the company incorporated, and is IP with the partner agreed? | Needed for Enterprise Ireland, LEO and BIM grants and for investors | Which grants to file in January |
+| **A. Define the product** | Separate sessions with KT Nets and Swan Nets: how nets are tracked, tagged, repaired and limited. 4–6 conversations with skippers and owners using **screen mock-ups of version 1**. Boat surveys on 2–3 boats when the co-founder is free. | 2–4 weeks part-time | Loft time; co-founder for surveys |
+| **B. Loft-side test** (research tool, not the product) | Enter each loft's past job cards into a simple register (kept separate per loft). Look for historic load data on boats. Check whether damage lines up with load history. Learning goals and "useful result" as in §7, step 1. | 4–6 weeks part-time | Loft records; owner permission for boat archives |
+| **C. One-boat recorder** | Recorder software, offline storage, haul phases, bridge tablet, trip report, net cards, loft view | About 3–4 months part-time | Co-founder: box, load pins if needed, 1–2 install days (port stay or refit) |
+| **D. Few-boat trial** | 2–4 more boats; fuel line where data is already readable; silent live-warning models | Ongoing | Co-founder install days; possibly a part-time helper by the main season |
+| **E. Live warnings, then prediction** | Warnings go live once rarely wrong; prediction once enough damage events are recorded | 2027–2029 | History from several boats |
 
-### For skippers and owners (top 8)
-| # | Question | Why it matters | Decision it changes |
-|---|---|---|---|
-| 1 | How many net or codend damage events in the last 3 seasons? In which phase (tow, haul-back, drum, pumping)? Total cost including lost days and claims? | The core test of demand; shows which phases matter | §2.4 lead; which phases to instrument |
-| 2 | How do you decide when a net goes to the loft and which net to shoot? Do you know a working limit for each net? | Tests whether the ledger changes a decision, and gives a source for limits | Ledger design; §2.3 limit source |
-| 3 | Which winch and autotrawl, net drum, pump and sensor systems are fitted? What feeds the plotter? Is anything recorded (TPR, Olex)? | Data access and historic data | Partner choice; faster cold start |
-| 4 | Annual fuel bill? Flow meters fitted? Would you change steaming speed based on fuel per tonne? | Demand for fuel and whether it's readable | §2.4 flip; fuel timing |
-| 5 | Who signs off spending, and when? Have you used BIM/EMFAF grants? | Sales timing and funding | Conversion calendar; pricing with grants |
-| 6 | What connectivity do you have on board, and is there a data cap? | Sync design | Whether live features are offered |
-| 7 | Who may see your data: the loft, your insurer, other boats, nobody? | Data agreement terms | Contract terms; whether benchmarking is possible |
-| 8 | What would make you switch it off? What is an avoided net loss worth to you per year? | Trust, UX and price ceiling | False-alarm budget; price |
+**The constraint to watch:** the co-founder's time. If it's very limited, stay with Stages A–B and then only boats needing no extra fitting.
 
 ---
 
-## 12. Next actions (18 Dec 2026 – 16 Jan 2027)
+## 10. Company, IP and grant readiness
 
-| When | Action | Owner |
+1. **Incorporate** MidWater.ai as a private limited company with the CRO. Most Enterprise Ireland and LEO supports require one **[verify]**.
+2. **Founders' agreement** with the hardware co-founder:
+   - equity and vesting
+   - **ownership of software, hardware designs and data**
+   - sensor supply terms (free, at cost, or company-owned)
+   - expected time commitment
+3. **Data principles:**
+   - the boat owner owns their data
+   - MidWater may use it anonymised to improve the product
+   - each loft sees only nets an owner shares with it
+   - competing lofts never see each other's data
+4. **A grant application needs:**
+   - a clear product definition (this document)
+   - an equipment specification and budget (from the co-founder)
+   - **letters of support** from KT Nets, Swan Nets and a few skippers
+5. **Schemes to check [verify current calls and rules]:**
+   - LEO Donegal (Priming / Feasibility)
+   - Enterprise Ireland Innovation Voucher (e.g. with ATU Donegal) and Pre-Seed / Competitive Start funding
+   - BIM / EMFAF seafood innovation and energy-efficiency schemes
+
+---
+
+## 11. Questions to explore (product definition)
+
+**With each loft, separately:**
+- How do you identify and track a net today, including panel replacements, codend swaps and rebuilds? Would you assign and tag net IDs?
+- Can you share past job cards, and for how many boats and seasons?
+- What usually causes damage, and at which stage: towing, hauling back, net drum, pumping?
+- Do your nets have design load limits? How would you express them as warp tension?
+- What would you want to know about a net before it comes in?
+- What do owners spend on repairs and replacements a year, roughly?
+
+**With skippers and owners (using mock-ups):**
+- Net and codend damage in the last three seasons: how many, and what did it cost, including lost days?
+- How do you choose which net to shoot, and when to send one to the loft?
+- Would you select the net and codend in use and tap the event buttons? What would make you ignore the screen?
+- Which winch, autotrawl and sensor systems are fitted? Is any history stored (plotter, Scantrol)?
+- Fuel bill? Flow meters fitted?
+- Do processors pay differently for quality? Internet at sea?
+
+---
+
+## 12. Competitive landscape (short)
+| Player | What they do | Our stance |
 |---|---|---|
-| 18–20 Dec | Contact 10–12 owners and skippers plus the KFO; book meetings for 27 Dec – 9 Jan | Charlie |
-| 18–22 Dec | Draft the interview script (§11), a one-page design-partner offer and data agreement (solicitor review in Jan), and the survey checklist (§5.2) | Charlie |
-| By 23 Dec | Agree survey dates and 2027 days and terms with the hardware partner | Charlie, hardware partner |
-| 27 Dec – 9 Jan | ≥8 interviews; 3–5 wheelhouse surveys with data capture; collect historic logs | Charlie, hardware partner |
-| 5–9 Jan | Meet net loft(s) about repair records, net limits and a partnership | Charlie |
-| 5–12 Jan | Build bench decoders from the captured data; send vendor documentation request letters | Charlie |
-| By 12 Jan | Get professional indemnity and product liability quotes; check BIM/EMFAF, LEO Donegal and Enterprise Ireland calls **[verify current schemes]** | Charlie |
-| **16 Jan** | **Decision point:** apply the §2.4 rule; confirm 2 design partners; fix the alpha hardware list and install window | Charlie |
-| 16–31 Jan | Order 2 alpha kits; submit the first grant application by 31 Jan | Charlie |
-
-*Repo note: the "Catch intelligence for pelagic trawlers" messaging in `README.md` and `frontend/` should change to haul, net and fuel after the 16 Jan decision.*
+| **Scantrol** | Leading pelagic autotrawl (700+ vessels); snag detector, Trawl Performance Recorder, Skipper Assistant | Work alongside; read its data or use our own load pins; never control the winch. **Biggest threat if it adds per-net history.** |
+| **Naust Marine** | Closed electric autotrawl | Our own load pins |
+| **Trawl Motion** | Moving toward predictive autotrawl control | Watch closely; we stay advisory and work with any maker's equipment |
+| **MARELEC, AS SCAN** | Tension monitoring, winch control | Data sources |
+| **Scanmar, Marport, Simrad, Rapp** | Net sensors, winches | Data sources |
+| **Catchwise, GreenFish, Ocean Advisor** | Fishing-ground forecasting | Not competing; can export haul logs to them |
+| **KT Nets, Swan Nets** | Killybegs net lofts (competitors to each other) | **Co-designers, approached separately; our key advantage** |
 
 ---
 
-**Sources** (quota check, 17 Dec 2026):
+## 13. Key risks
+1. **Demand for the net record is unproven.** *Test:* loft records and mock-ups before building much.
+2. **Limited time.** Charlie is part-time and the co-founder's time is unknown. *Mitigation:* software-first stages; one boat at a time.
+3. **Locked data on some boats.** *Mitigation:* boat surveys first; free load pins.
+4. **Competing lofts won't share a system.** *Mitigation:* separate approaches, strict data separation, owner-controlled sharing.
+5. **Net identity gets messy** (codend swaps, rebuilds). *Mitigation:* section-level records; IDs assigned by the loft.
+6. **Scantrol adds per-net history.** *Mitigation:* loft partnerships; working across all equipment makers.
+7. **Prediction takes years of data.** *Mitigation:* never promise it early.
+8. **Liability.** *Mitigation:* advisory only, listen-only wiring, clear terms, insurance before the first install.
+9. **IP and equity not agreed.** *Mitigation:* founders' agreement before grants or installs.
+
+---
+
+## 14. Key open decisions for Charlie
+1. **First product:** accept the **Haul & Net Record** first, with **Fuel per Tonne as the second module** (not a co-lead)?
+2. **Starting step:** begin with the **loft-side test** (records and historic data, no boat), then one boat?
+3. **The two lofts:** approach KT Nets and Swan Nets **separately and in parallel**, or start with one?
+4. **Hardware co-founder agreement:** equity, vesting, IP and data ownership, sensor supply, time commitment. When will it be written down?
+5. **Incorporation:** now, or after Stage A? *(Claude and Midwater recommend before any boat install.)*
+6. **Data principles:** confirm the owner owns the data, MidWater may use it anonymised, and loft data is kept separate.
+7. **Your time:** roughly how many hours a week through 2027?
+
+---
+
+**Sources** (quota facts, checked 17 Dec 2026):
 - [Norwegian Government: Coastal states agree 2027 mackerel quota](https://www.regjeringen.no/no/aktuelt/kyststatene-enige-om-makrellkvote-for-2027/id3181394/)
 - [Scottish Government: Coastal state agreed records 2027, mackerel](https://www.gov.scot/publications/management-of-shared-fish-stocks-coastal-state-agreed-records-2027/pages/mackerel/)
 - [Baird Maritime: ICES more than doubles 2027 NE Atlantic mackerel advice](https://www.bairdmaritime.com/fishing/regulation-enforcement/northeast-atlantic-mackerel-advice-2027)
@@ -397,6 +486,5 @@ A sensor is added only when its signal is rated R and the module that needs it h
 - [The Grocer: Coastal states agree TAC for mackerel (26 Oct 2026)](https://www.thegrocer.co.uk/news/coastal-states-agree-total-agreeable-catch-for-mackerel/725193.article)
 - [RTÉ: EU mackerel deal (Mar 2026)](https://rte.ie/news/ireland/2026/0330/1565965-eu-mackerel-deal/)
 - [Irish Times: Irish quotas slashed in EU deal (Dec 2025)](https://www.irishtimes.com/ireland/2025/12/13/irish-fishing-industry-warns-of-thousands-of-job-losses-after-quotas-slashed-in-eu-deal)
-- [Brussels Morning: Ireland seeks Hague Preferences 2026](https://brusselsmorning.com/ireland-seeks-e47m-hague-preferences-in-brussels-2026/107663/)
 
-*No source found on Ireland's 2027 mackerel share as of 17 Dec 2026. Re-check after the December Council before using quota figures with owners.*
+*Ireland's 2027 mackerel share was not confirmed as of 17 Dec 2026. Re-check before using quota figures in any grant application.*
