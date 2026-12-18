@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MidWater — Catch intelligence for pelagic trawlers",
+  title: "MidWater — Haul & Net Record for pelagic trawlers",
   description:
-    "MidWater turns the sonar, sensor, and historical catch data already on your trawler into actionable intelligence. Find more fish, lose less catch, land top quality.",
+    "A lifetime record for every net and codend, captured automatically from the systems already on the boat. Built in Killybegs with skippers and net lofts.",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
