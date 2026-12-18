@@ -6,12 +6,17 @@ Catch intelligence for pelagic trawlers. Marketing lander + Node/Firebase backen
 
 The business plan and product definition is in **[PLAN.md](PLAN.md)**. It focuses on working out **what MidWater actually is and what it offers** before any sales thinking.
 
-**Summary (17 Dec 2026):**
-- **Version 1 in plain English:** a small listen-only recorder box on the bridge, plus a bridge tablet. The skipper sees which net is in use and how hard it is working on each warp, compared with that net's own history, and taps buttons to note snags or damage. After each trip the owner gets a report with a "net card" for each net, and the net loft sees a net's history before it comes in for repair.
-- **Options compared:** Haul & Net Record, Fuel per Tonne, RSW Catch Quality, and Live Haul Load & Snag Advisory. Catch prediction, engine health and e-logbooks are excluded.
-- **Recommendation:** Claude and Midwater both recommend the **Haul & Net Record** first, developed with **KT Nets and Swan Nets**. The two lofts are approached separately and their data is kept apart. The first step is a loft-side test using their repair records, then a recorder on one boat. Fuel per Tonne is the second module on the same box. Live warnings and full failure prediction come later, once there is enough recorded history.
-- **Starting position:** Charlie builds part-time. The hardware co-founder is on equity terms, and their firm may supply sensors free. Grants come later. The company is not incorporated yet, and IP is not agreed.
-- **Open decisions for Charlie** are listed in section 14 of PLAN.md.
+**Summary (updated 18 Dec 2026 with Charlie's decisions):**
+- **Version 1 in plain English:** a small listen-only recorder box on the bridge, plus a bridge tablet. From day one the recorder captures haul data **automatically** from the boat's existing winch, autotrawl and sensor systems, not by manual entry. Our own load sensors are added only if a winch system is locked. The skipper sees which net is in use and how hard it is working compared with that net's own history. After each trip the owner gets a report with a "net card" for each net, and the net loft sees a net's history before it comes in for repair.
+- **Decided (18 Dec 2026):**
+  1. Lead with the **Haul & Net Record**, with **Fuel per Tonne** as the second module.
+  2. Wait on Irish incorporation until the business plan is settled and the grant route is picked.
+  3. Leave hardware partner equity and IP loose for now, and go to the hardware partner with a concrete product definition first.
+  4. Keep grants wide open, parked behind the plan.
+  5. A co-founder comes after fisherman validation, not before.
+  6. Bring rough screen mockups to early fisherman conversations.
+  7. Version 1 attempts automatic capture from the boat's existing systems on day one.
+- **Still open:** the starting step (loft-side test first?), how to approach KT Nets and Swan Nets, data principles, and Charlie's weekly hours. See section 14 of PLAN.md.
 
 ## Stack
 - **Frontend**: Next.js 14 (App Router, TypeScript) — `frontend/`

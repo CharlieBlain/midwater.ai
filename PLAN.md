@@ -1,6 +1,6 @@
 # MidWater.ai: Business Plan & Product Definition
 
-*Prepared 17 Dec 2026 for Charlie Blain. This document is meant to settle **what MidWater actually is and what it offers**, before any sales thinking.*
+*Prepared 17 Dec 2026 for Charlie Blain; updated 18 Dec 2026 with Charlie's seven decisions. This document is meant to settle **what MidWater actually is and what it offers**, before any sales thinking.*
 *Tags: **[verify]** = a fact to confirm. **[assumption]** = our estimate.*
 
 ---
@@ -8,24 +8,36 @@
 ## 1. Summary
 
 > ### What version 1 is, in plain English
-> - **On the boat:** a small recorder box wired into the bridge. It only listens to data the boat already produces, and our own load sensors are added where needed. A tablet sits on the bridge.
-> - **The skipper sees:** which net is in use, and how hard it's working on each warp compared with that net's own history. There are one-tap buttons to note a snag, damage or a burst codend.
+> - **On the boat:** a small recorder box wired into the bridge. It only listens to data the boat already produces, and from day one it captures that data **automatically** from the boat's existing winch, autotrawl and sensor systems, not by manual entry. Our own load sensors are added only where a winch system is locked. A tablet sits on the bridge.
+> - **The skipper sees:** which net is in use (the one thing they may need to tag, if it can't be detected automatically), and how hard it's working on each warp compared with that net's own history. There are one-tap buttons to note a snag, damage or a burst codend.
 > - **The owner gets:** a report after each trip with every haul, plus a "net card" per net: lifetime hauls, hard hauls, snags and repairs.
 > - **The net loft sees:** a net's history before it comes in for repair, and records the repair back into that history.
 
 - **What MidWater is:** software and sensors for pelagic trawlers, built in Killybegs. The recorder turns what the boat already measures into a record that the skipper, owner and net loft can use.
-- **What we're deciding:** which product comes first. Four realistic options are described in §4 and compared in §5:
+- **Options considered for the first product:** Four realistic options are described in §4 and compared in §5:
   - Haul & Net Record
   - Fuel per Tonne
   - RSW Catch Quality
   - Live Haul Load & Snag Advisory
-- **Recommendation:** both Claude (§7) and Midwater (§8) recommend the **Haul & Net Record** first, developed with **KT Nets and Swan Nets**, separately because they compete. Fuel per Tonne is the second module on the same box. Live warnings come once there's enough history to trust them.
+- **Direction (decided 18 Dec 2026):** both Claude (§7) and Midwater (§8) recommended the **Haul & Net Record** first, and Charlie has decided to lead with it, developed with **KT Nets and Swan Nets**, separately because they compete. Fuel per Tonne is the second module on the same box. Live warnings come once there's enough history to trust them.
 - **Starting position:**
   - Charlie builds part-time.
-  - The hardware co-founder is on equity terms, and their firm may supply sensors free; their available time is unknown.
+  - The hardware partner's firm may supply sensors free; their available time is unknown. Equity terms and IP stay loose for now.
   - Both lofts are willing to help, and fishermen are willing to try something once it's clear.
-  - Grants come later.
-  - The company is not incorporated, and IP is not agreed.
+  - Grants are wide open and parked behind the plan.
+  - The company is not incorporated; incorporation waits until the business plan is settled and the grant route is picked.
+
+### Decided direction (18 Dec 2026)
+
+| # | Decision | What Charlie decided |
+|---|---|---|
+| 1 | First product | Lead with the **Haul & Net Record**, with **Fuel per Tonne** as the second module. |
+| 2 | Incorporation | **Wait** on Irish incorporation until the business plan is settled and the grant route is picked. |
+| 3 | Hardware partner equity & IP | Leave equity terms and the IP arrangement **loose for now**; go to the hardware partner with a concrete product definition first. |
+| 4 | Grants | Keep grants **wide open**, parked behind the plan. |
+| 5 | Co-founder | A co-founder comes **after** fisherman validation, not before. |
+| 6 | Early fisherman conversations | Bring **rough mockups of the screen** to early fisherman conversations. |
+| 7 | v1 data capture | The first version of the Haul & Net Record attempts **automatic capture from the boat's existing systems on day one**, not manual entry. |
 
 ---
 
@@ -44,15 +56,16 @@
 | Asset | Status | What it means |
 |---|---|---|
 | **Charlie**: software, AI, local trust | Part-time, but can build a lot | The product should be mostly software and produce results after the fact rather than as a live safety system, with minimal boat installation |
-| **Hardware co-founder** (sensor and automation firm; Navy and F1 work) | Equity terms; **sensors may be free**; time unknown | Our own sensors become a normal option rather than an expensive fallback. **Their time, not sensor cost, is the constraint on boat work.** |
+| **Hardware partner** (family friend's sensor and automation firm; Navy and F1 work) | Equity terms discussed but **left loose for now** (decided 18 Dec 2026); **sensors may be free**; time unknown | Our own sensors become a normal option rather than an expensive fallback. **Their time, not sensor cost, is the constraint on boat work.** |
 | **KT Nets and Swan Nets** (Killybegs net lofts) | Willing to help; **they compete with each other** | Our most unusual advantage: they hold repair history, know net limits, and are trusted by skippers. Each must be approached separately, and their data kept apart. |
 | **Killybegs fishermen** | Willing to try once the offer is clear | Access isn't the problem. Being clear about the product is. |
-| **Grant contacts** | Later | Grants need a defined product, a company and agreed IP (§10) |
+| **Grant contacts** | Wide open, parked behind the plan (decided 18 Dec 2026) | Grants need a settled business plan and a defined product first; the grant route is picked after that (§10) |
 
 ### 2.3 What we don't have yet
-- A defined product (this document).
-- An incorporated company, and a founders' agreement covering equity, IP, data and sensor supply.
-- A known time commitment from the hardware co-founder.
+- A settled business plan and a fully defined product (this document is the working draft).
+- An incorporated company (deliberately deferred), and any agreement with the hardware partner on equity, IP, data and sensor supply (deliberately left loose until we have a concrete product definition).
+- Fisherman validation, which comes before bringing in a co-founder.
+- A known time commitment from the hardware partner.
 - Funding.
 
 ---
@@ -64,7 +77,7 @@
 - **It only listens.** It copies what the boat's equipment already sends to the plotter and screens: winch tension and warp length, net sensors (Scanmar, Marport, Simrad), GPS and speed, engine data, tank temperatures.
 - **It never sends commands** to a winch, engine or anything else. This keeps it safe, avoids voiding manufacturers' warranties, and keeps liability simple.
 - **A bridge tablet or screen.**
-- **Our own sensors where useful:** load pins in the towing blocks (tension), fuel flow meters, tank probes. **If the co-founder's firm supplies these free, they become a normal choice rather than a costly last resort.** Two things are still not free: the co-founder's time to fit them, and approval for any work on fuel lines or towing gear.
+- **Our own sensors where useful:** load pins in the towing blocks (tension), fuel flow meters, tank probes. **If the hardware partner's firm supplies these free, they become a normal choice rather than a costly last resort.** Two things are still not free: the hardware partner's time to fit them, and approval for any work on fuel lines or towing gear.
 
 ### 3.2 Getting the data out of existing equipment
 Working assumptions, to be checked boat by boat **[verify]**:
@@ -81,7 +94,7 @@ Working assumptions, to be checked boat by boat **[verify]**:
 
 **What "tension" means:** the pull on each warp, measured at the winch or by our load pins. It includes the doors, warps, net and catch. We show port, starboard and total. The **net's own share is estimated**, and screens and reports say so.
 
-**Boat visit first.** The hardware co-founder spends 2–3 hours in the wheelhouse and engine room while the boat is in port. They photograph screens and wiring, check what reaches the plotter, record a short data sample, and mark each signal readable, possibly readable, or locked.
+**Boat visit first.** The hardware partner spends 2–3 hours in the wheelhouse and engine room while the boat is in port. They photograph screens and wiring, check what reaches the plotter, record a short data sample, and mark each signal readable, possibly readable, or locked.
 
 ### 3.3 Working with little or no internet at sea
 - **Assume no reliable internet.** Everything on the bridge works offline.
@@ -89,7 +102,7 @@ Working assumptions, to be checked boat by boat **[verify]**:
 - With Starlink, small summaries can also be sent at sea.
 
 ### 3.4 Who builds what
-| Hardware co-founder | Charlie (software and AI) |
+| Hardware partner | Charlie (software and AI) |
 |---|---|
 | Boat surveys; list of readable signals | Recorder software: reading and decoding data, storage, offline operation |
 | Box, interfaces, our own sensors (possibly free), installation | Bridge screen, owner reports, loft view |
@@ -110,6 +123,8 @@ Working assumptions, to be checked boat by boat **[verify]**:
 
 ### 4.1 Haul & Net Record (the "Net Black Box" and lifecycle ledger)
 
+*Decided 18 Dec 2026: this is the **first product**.*
+
 **In one sentence:** every net gets a life history of every haul, how hard it was loaded, every snag and every repair. The skipper, the owner and the net's loft see the same record.
 
 **The problem it fixes:** today a net's history lives in the skipper's head and the loft's job book **[assumption, verify]**. Nobody can easily answer basic questions:
@@ -117,17 +132,22 @@ Working assumptions, to be checked boat by boat **[verify]**:
 - Which net should go out on a big mark in a rising sea?
 - Was that tear caused by overload, or by wear?
 
-**What goes on the boat:** the recorder and a bridge tablet. Tension is read from the winch system where it is shared. Otherwise we fit **our own load pins in the towing blocks**, which is a normal option if the co-founder's firm supplies them free. That makes this product much less dependent on Scantrol or Naust. Fitting still takes install time, and pins must be correctly rated for the towing gear **[verify]**.
+**What goes on the boat:** the recorder and a bridge tablet. Tension is read from the winch system where it is shared. Otherwise we fit **our own load pins in the towing blocks**, which is a normal option if the hardware partner's firm supplies them free. That makes this product much less dependent on Scantrol or Naust. Fitting still takes install time, and pins must be correctly rated for the towing gear **[verify]**.
+
+**Automatic capture on day one (decided 18 Dec 2026):**
+- **Version 1 captures haul data automatically from the boat's existing systems from the first day.** It records winch and autotrawl feeds (tension per warp, warp length, winch speed), net sensor feeds (Scanmar, Marport, Simrad), GPS, speed and, where available, engine and net drum or pump signals. Hauls and haul phases are detected from this data by the software, not typed in by the crew.
+- **Minimal tagging only.** The skipper is asked only for what the boat's systems cannot tell us. The main case is **which net and codend are in use**, which no boat system reports; this stays a one-tap choice at shooting, or is confirmed after the haul if that is easier. Optional one-tap event notes (snag, damage) are additions, not data entry.
+- **If a winch system is locked:** automatic capture is still the target. The fallback is our own load pins or pressure sensors, which also feed the recorder automatically. Manual entry is not the v1 approach; at most it fills a gap in a report after landing.
 
 **How a net is identified over its life:**
 - **The loft assigns the net ID** when it supplies a net, or when an existing net first comes in for repair. A durable tag (a labelled plate or RFID tag on the headline) is fixed to the net **[assumption: lofts to advise on tagging]**.
-- **A net is recorded as sections:** wings, belly, extension, codend. Codends are often swapped between nets and panels get replaced, so each section keeps its own history, and the net card adds them up. The skipper selects net *and* codend at shooting.
+- **A net is recorded as sections:** wings, belly, extension, codend. Codends are often swapped between nets and panels get replaced, so each section keeps its own history, and the net card adds them up. The skipper tags net *and* codend at shooting, since the boat's systems don't report which net is out.
 - **Rebuilds:** the loft decides whether a major rebuild is a big repair on the same net, or a new net ID linked to its "parent".
 - **Sales:** the owner owns the history and chooses whether to pass it on to the buyer.
 
 **What people see:**
 - **Skipper (bridge tablet), simple by design:**
-  - *"Net in use: Net B (Swan Nets 1,600 m pelagic) + Codend 2. Haul 47 on this net."* The net is selected with one tap at shooting.
+  - *"Net in use: Net B (Swan Nets 1,600 m pelagic) + Codend 2. Haul 47 on this net."* The net is tagged with one tap at shooting, the only routine input asked of the skipper.
   - Large bars: *Port 18.2 t | Stbd 17.9 t*, plus warp length and towing speed.
   - A line showing this haul's load over a shaded band for **this net's normal range**.
   - Buttons: **Snag · Net damage · Codend burst/overloaded · Gear issue · Good haul**, plus a voice note.
@@ -164,8 +184,8 @@ Reports always show which source was used.
 
 **What blocks it:**
 - Unproven demand.
-- Skippers must select the net and codend consistently.
-- Co-founder install time.
+- Skippers must tag the net and codend in use consistently, since this can't be captured automatically.
+- Hardware partner install time.
 - Agreeing net tagging with the lofts.
 
 **Competitors:**
@@ -177,13 +197,15 @@ Reports always show which source was used.
 
 ### 4.2 Fuel per Tonne and tow efficiency
 
+*Decided 18 Dec 2026: this is the **second module**, added on the same recorder after the Haul & Net Record.*
+
 **In one sentence:** shows how much fuel each haul, trip and tonne costs, and where fuel is wasted.
 
 **The problem it fixes:** owners know the fuel bill but not where the fuel goes. Skippers rarely see what an extra knot of steaming costs.
 
 **What goes on the boat:** the same recorder, plus fuel data from the engine system if it's accurate, or from **flow meters on the fuel lines**.
-- **Free meters from the co-founder's firm remove the equipment cost.**
-- They don't remove the yard work, possible class approval or co-founder time needed to fit them.
+- **Free meters from the hardware partner's firm remove the equipment cost.**
+- They don't remove the yard work, possible class approval or hardware partner time needed to fit them.
 - Boats that already have meters, or whose engines report fuel accurately, need none of this.
 
 **What people see:**
@@ -283,8 +305,8 @@ At most a handful of warnings per trip.
 
 ## 6. How the products fit together
 This is **one recorder with features added over time**, not four separate offers:
-1. **Haul & Net Record:** the base, which collects history.
-2. **Fuel per Tonne:** a module on the same box once fuel data is available.
+1. **Haul & Net Record:** the base, which collects history automatically from the boat's existing systems. *(Decided first product.)*
+2. **Fuel per Tonne:** a module on the same box once fuel data is available. *(Decided second module.)*
 3. **Live Load & Snag Advisory:** the Net Record running live once history supports it.
 4. **RSW Quality:** an optional add-on if processors value it.
 5. **Net failure prediction:** the long-term goal.
@@ -293,7 +315,7 @@ This is **one recorder with features added over time**, not four separate offers
 
 ## 7. Claude's opinion: what to attack first
 
-**Recommendation: build the Haul & Net Record first, developed with KT Nets and Swan Nets (separately), and test the idea with the lofts' records before putting a box on a boat.**
+**Recommendation (now decided by Charlie, 18 Dec 2026): build the Haul & Net Record first, developed with KT Nets and Swan Nets (separately), and test the idea with the lofts' records before putting a box on a boat.**
 
 **Why:**
 1. **It's the only option where we hold something competitors don't.** Scantrol, Naust and Trawl Motion own the winch, and Catchwise owns forecasting. Nobody owns **the net's life story across boats, makers and the loft**.
@@ -318,7 +340,8 @@ This is **one recorder with features added over time**, not four separate offers
   - **Not useful:** records too sparse or impossible to tie to specific nets, no historic load data anywhere, or the lofts don't care.
 - **Step 2, one-boat recorder:**
   - A keen skipper, with tension read from the winch or our own load pins.
-  - Bridge tablet with net and codend selector and event buttons only; **no alarms**.
+  - The recorder captures haul data automatically from the boat's existing systems from day one; our own load pins if the winch is locked.
+  - Bridge tablet showing the automatically captured data, with minimal tagging (net and codend in use) and optional event buttons; **no alarms**.
   - The owner gets trip reports and net cards, and that boat's loft sees the history.
 - **Step 3:** 2–4 more boats. Fuel figures where data is already readable. Live warnings learning silently in the background.
 
@@ -333,7 +356,7 @@ This is **one recorder with features added over time**, not four separate offers
 **What would change my mind:**
 - The loft test shows net histories wouldn't change decisions.
 - Net spend is small (under roughly €20k per boat per year).
-- Skippers won't select the net in use.
+- Skippers won't tag the net in use.
 
 ---
 
@@ -345,12 +368,12 @@ This is **one recorder with features added over time**, not four separate offers
    - A register of loft job cards is useful, but on its own it's mostly a digital job book. What fishermen would try is the record built from the boat's own haul data.
    - The most valuable early step with the lofts costs almost nothing. Take their past repair records, and past seasons' data where it exists, and check whether nets that were repaired or torn had a visible load history beforehand. That tells us early whether a per-net load history means anything, before any box goes on a boat.
    - I'd also approach both lofts separately, because they compete and may not want to share a system. The product must keep each loft's data separate.
-2. **The hardware co-founder changes what "first" can include.**
+2. **The hardware partner changes what "first" can include.**
    - If sensors can be free, measuring tension with our own load pins stops being an expensive fallback and becomes a normal option. That makes the Net Record less dependent on whether Scantrol or Naust share data.
    - Free flow meters would lower the cost of Fuel per Tonne, but not the yard work or class approval needed to fit them. So free sensors strengthen the case for the Net Record more than for fuel.
-   - The co-founder's available time matters more than sensor cost, which is another reason to start with software and the lofts.
+   - The hardware partner's available time matters more than sensor cost, which is another reason to start with software and the lofts.
 3. **Show one product, not four.**
-   - When Charlie talks to fishermen, he should show a single, concrete version 1: a bridge tablet showing which net is in use and how hard it's working compared with its own history, plus a per-net report after landing that the loft also sees.
+   - When Charlie talks to fishermen, using the rough screen mockups he has decided to bring to those early conversations, he should show a single, concrete version 1: a bridge tablet showing which net is in use and how hard it's working compared with its own history, plus a per-net report after landing that the loft also sees.
    - Fuel, live warnings and RSW are later features of the same box, not separate offers. Being clear about that is what answers "what are we selling?"
 
 **Where I land:** start with the Haul & Net Record, co-designed with KT Nets and Swan Nets. Use their repair history to test the idea early. Put a recorder on one boat once the product is clear. Keep fuel as the second module, not a co-lead, unless owners clearly say fuel matters more than nets.
@@ -373,7 +396,7 @@ This is **one recorder with features added over time**, not four separate offers
 
 ## 9. Realistic part-time build path
 
-These are stages, not deadlines. Pace depends on Charlie's hours and the co-founder's availability.
+These are stages, not deadlines. **After fisherman validation** (Stages A–B), bring in a co-founder if needed (decided 18 Dec 2026). Pace depends on Charlie's hours and the hardware partner's availability.
 
 **When boats are in port** **[verify with skippers]**:
 
@@ -387,37 +410,38 @@ These are stages, not deadlines. Pace depends on Charlie's hours and the co-foun
 
 | Stage | What happens | Effort [assumption] | Needs |
 |---|---|---|---|
-| **A. Define the product** | Separate sessions with KT Nets and Swan Nets: how nets are tracked, tagged, repaired and limited. 4–6 conversations with skippers and owners using **screen mock-ups of version 1**. Boat surveys on 2–3 boats when the co-founder is free. | 2–4 weeks part-time | Loft time; co-founder for surveys |
+| **A. Define the product** | Separate sessions with KT Nets and Swan Nets: how nets are tracked, tagged, repaired and limited. Early conversations with skippers and owners, bringing **rough mockups of the version 1 screen** to validate what they actually want (decided 18 Dec 2026). Boat surveys on 2–3 boats when the hardware partner is free, to check which systems can be captured automatically. | 2–4 weeks part-time | Loft time; hardware partner for surveys |
 | **B. Loft-side test** (research tool, not the product) | Enter each loft's past job cards into a simple register (kept separate per loft). Look for historic load data on boats. Check whether damage lines up with load history. Learning goals and "useful result" as in §7, step 1. | 4–6 weeks part-time | Loft records; owner permission for boat archives |
-| **C. One-boat recorder** | Recorder software, offline storage, haul phases, bridge tablet, trip report, net cards, loft view | About 3–4 months part-time | Co-founder: box, load pins if needed, 1–2 install days (port stay or refit) |
-| **D. Few-boat trial** | 2–4 more boats; fuel line where data is already readable; silent live-warning models | Ongoing | Co-founder install days; possibly a part-time helper by the main season |
+| **C. One-boat recorder** | Recorder software with automatic capture from the boat's existing systems, offline storage, haul phases, bridge tablet, trip report, net cards, loft view | About 3–4 months part-time | Hardware partner: box, load pins if needed, 1–2 install days (port stay or refit) |
+| **D. Few-boat trial** | 2–4 more boats; fuel line where data is already readable; silent live-warning models | Ongoing | Hardware partner install days; possibly a part-time helper by the main season |
 | **E. Live warnings, then prediction** | Warnings go live once rarely wrong; prediction once enough damage events are recorded | 2027–2029 | History from several boats |
 
-**The constraint to watch:** the co-founder's time. If it's very limited, stay with Stages A–B and then only boats needing no extra fitting.
+**The constraint to watch:** the hardware partner's time. If it's very limited, stay with Stages A–B and then only boats needing no extra fitting.
 
 ---
 
-## 10. Company, IP and grant readiness
+## 10. Company, IP, co-founder, hardware partner and grants
 
-1. **Incorporate** MidWater.ai as a private limited company with the CRO. Most Enterprise Ireland and LEO supports require one **[verify]**.
-2. **Founders' agreement** with the hardware co-founder:
+Charlie's decisions of 18 Dec 2026 set the order here: settle the product and the business plan first, then decide the company, partner and funding details.
+
+1. **Incorporation: wait.** Incorporation in Ireland waits until the business plan is settled and the grant route is picked (decided 18 Dec 2026). Most Enterprise Ireland and LEO supports require a company **[verify]**, so incorporation is revisited when a grant route is chosen.
+2. **Hardware partner equity and IP: leave loose for now.** No equity terms or IP arrangement are agreed yet, and none is pressed for now (decided 18 Dec 2026). We go to the hardware partner with a concrete product definition first. When terms are discussed, they should cover:
    - equity and vesting
    - **ownership of software, hardware designs and data**
    - sensor supply terms (free, at cost, or company-owned)
    - expected time commitment
-3. **Data principles:**
+3. **Co-founder: after fisherman validation.** A co-founder comes after fishermen have validated the product, not before (decided 18 Dec 2026).
+4. **Grants: wide open, parked behind the plan.** No grant route is chosen yet (decided 18 Dec 2026). Once the plan is settled, candidates to check include **[verify current calls and rules]**:
+   - LEO Donegal (Priming / Feasibility)
+   - Enterprise Ireland Innovation Voucher (e.g. with ATU Donegal) and Pre-Seed / Competitive Start funding
+   - BIM / EMFAF seafood innovation and energy-efficiency schemes
+
+   A grant application will eventually need a clear product definition, an equipment specification and budget (from the hardware partner), and letters of support from KT Nets, Swan Nets and a few skippers.
+5. **Data principles (proposed, still to confirm):**
    - the boat owner owns their data
    - MidWater may use it anonymised to improve the product
    - each loft sees only nets an owner shares with it
    - competing lofts never see each other's data
-4. **A grant application needs:**
-   - a clear product definition (this document)
-   - an equipment specification and budget (from the co-founder)
-   - **letters of support** from KT Nets, Swan Nets and a few skippers
-5. **Schemes to check [verify current calls and rules]:**
-   - LEO Donegal (Priming / Feasibility)
-   - Enterprise Ireland Innovation Voucher (e.g. with ATU Donegal) and Pre-Seed / Competitive Start funding
-   - BIM / EMFAF seafood innovation and energy-efficiency schemes
 
 ---
 
@@ -431,10 +455,10 @@ These are stages, not deadlines. Pace depends on Charlie's hours and the co-foun
 - What would you want to know about a net before it comes in?
 - What do owners spend on repairs and replacements a year, roughly?
 
-**With skippers and owners (using mock-ups):**
+**With skippers and owners (early conversations, bringing rough screen mockups):**
 - Net and codend damage in the last three seasons: how many, and what did it cost, including lost days?
 - How do you choose which net to shoot, and when to send one to the loft?
-- Would you select the net and codend in use and tap the event buttons? What would make you ignore the screen?
+- Would you tag the net and codend in use (if it can't be detected automatically) and tap the event buttons? What would make you ignore the screen?
 - Which winch, autotrawl and sensor systems are fitted? Is any history stored (plotter, Scantrol)?
 - Fuel bill? Flow meters fitted?
 - Do processors pay differently for quality? Internet at sea?
@@ -456,25 +480,33 @@ These are stages, not deadlines. Pace depends on Charlie's hours and the co-foun
 
 ## 13. Key risks
 1. **Demand for the net record is unproven.** *Test:* loft records and mock-ups before building much.
-2. **Limited time.** Charlie is part-time and the co-founder's time is unknown. *Mitigation:* software-first stages; one boat at a time.
+2. **Limited time.** Charlie is part-time and the hardware partner's time is unknown. *Mitigation:* software-first stages; one boat at a time.
 3. **Locked data on some boats.** *Mitigation:* boat surveys first; free load pins.
 4. **Competing lofts won't share a system.** *Mitigation:* separate approaches, strict data separation, owner-controlled sharing.
 5. **Net identity gets messy** (codend swaps, rebuilds). *Mitigation:* section-level records; IDs assigned by the loft.
 6. **Scantrol adds per-net history.** *Mitigation:* loft partnerships; working across all equipment makers.
 7. **Prediction takes years of data.** *Mitigation:* never promise it early.
 8. **Liability.** *Mitigation:* advisory only, listen-only wiring, clear terms, insurance before the first install.
-9. **IP and equity not agreed.** *Mitigation:* founders' agreement before grants or installs.
+9. **IP and equity not agreed.** *By decision:* left loose for now; go to the hardware partner with a concrete product definition first, and settle terms before grants or boat installs.
 
 ---
 
-## 14. Key open decisions for Charlie
-1. **First product:** accept the **Haul & Net Record** first, with **Fuel per Tonne as the second module** (not a co-lead)?
-2. **Starting step:** begin with the **loft-side test** (records and historic data, no boat), then one boat?
-3. **The two lofts:** approach KT Nets and Swan Nets **separately and in parallel**, or start with one?
-4. **Hardware co-founder agreement:** equity, vesting, IP and data ownership, sensor supply, time commitment. When will it be written down?
-5. **Incorporation:** now, or after Stage A? *(Claude and Midwater recommend before any boat install.)*
-6. **Data principles:** confirm the owner owns the data, MidWater may use it anonymised, and loft data is kept separate.
-7. **Your time:** roughly how many hours a week through 2027?
+## 14. Decisions and remaining open questions
+
+### Decided (18 Dec 2026)
+1. **First product:** lead with the **Haul & Net Record**, with **Fuel per Tonne** as the second module. **Decided (18 Dec 2026)**
+2. **Incorporation:** wait on Irish incorporation until the business plan is settled and the grant route is picked. **Decided (18 Dec 2026)**
+3. **Hardware partner equity & IP:** leave equity terms and the IP arrangement loose for now; go to the hardware partner with a concrete product definition first. **Decided (18 Dec 2026)**
+4. **Grants:** keep grants wide open, parked behind the plan. **Decided (18 Dec 2026)**
+5. **Co-founder:** a co-founder comes after fisherman validation, not before. **Decided (18 Dec 2026)**
+6. **Early fisherman conversations:** bring rough mockups of the screen. **Decided (18 Dec 2026)**
+7. **v1 data capture:** version 1 of the Haul & Net Record attempts automatic capture from the boat's existing systems on day one, not manual entry. **Decided (18 Dec 2026)**
+
+### Still open
+1. **Starting step:** begin with the **loft-side test** (records and historic data, no boat), then one boat?
+2. **The two lofts:** approach KT Nets and Swan Nets **separately and in parallel**, or start with one?
+3. **Data principles:** confirm the owner owns the data, MidWater may use it anonymised, and loft data is kept separate.
+4. **Your time:** roughly how many hours a week through 2027?
 
 ---
 
